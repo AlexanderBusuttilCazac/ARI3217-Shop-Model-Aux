@@ -1,5 +1,17 @@
 # Non-secret settings. Safe to share.
-data_path: "data/prices.csv"
+data_path: "data/prices_v2.csv"
 model_path: "models/model.joblib"
 vat_rate: 0.18
 seed: 42
+
+# Training window: null trains on every row before the holdout.
+train_start: "2026-08-03"
+
+# The frozen holdout: later rows, never trained on, never edited.
+holdout_path: "data/holdout.csv"
+holdout_start: "2026-08-31"
+holdout_sha256: "6f9f166ef89f71275397fdd2a8d5c5f3ce9544a79775944278824963aa072ec1"
+
+# The quality gate: which score blocks a release, and the pass mark.
+gate_metric: "accuracy"
+gate_threshold: 0.70
