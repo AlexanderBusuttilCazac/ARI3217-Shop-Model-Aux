@@ -1,5 +1,6 @@
 models/
 .ruff_cache/
+.token
 
 
 # Byte-compiled / optimized / DLL files
