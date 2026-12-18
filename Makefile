@@ -10,7 +10,7 @@ SOURCE ?=
 LABELS := $(if $(SOURCE),--label org.opencontainers.image.source=$(SOURCE))
 GATE_SPLIT ?= holdout
 
-.PHONY: install lint test validate gate build up version ci publish
+.PHONY: install lint test validate gate build up version ci publish train register
 
 install:
 	python3 -m pip install -r requirements.txt
@@ -40,6 +40,12 @@ version:
 publish:
 	docker push $(IMAGE):$(VERSION)
 	docker push $(IMAGE):$(VERSION)-$(GIT_SHA)
+
+train:
+	shop-train
+
+register: train
+	shop-registry register
 
 # The whole pipeline, in order. make stops at the first command that exits non-zero.
 ci: lint test validate gate build
